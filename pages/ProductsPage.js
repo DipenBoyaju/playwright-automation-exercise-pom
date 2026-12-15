@@ -30,6 +30,8 @@ class ProductPage {
     this.productDetailAvailability = page.locator('.product-information p').filter({ hasText: 'Availability:' });
     this.productDetailCondition = page.locator('.product-information p').filter({ hasText: 'Condition:' });
     this.productDetailBrand = page.locator('.product-information p').filter({ hasText: 'Brand:' });
+
+    // Product review form 
   }
 
   async openHomepage() {
@@ -49,6 +51,10 @@ class ProductPage {
   async filterByCategory(category, subCategory) {
     await this.categoryPanel.locator(`a[href="#${category}"]`).click();
     await this.categoryPanel.locator(`#${category}`).getByRole('link', { name: subCategory, exact: true }).click();
+  }
+
+  async filterByBrand(brandName) {
+    await this.brandPanel.locator(`a[href="/brand_products/${brandName}"]`).click();
   }
 
 }

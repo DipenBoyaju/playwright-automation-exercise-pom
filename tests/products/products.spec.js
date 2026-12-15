@@ -29,10 +29,22 @@ test('show zero matching products for a non-existent keyword', async ({ productP
   await expect(productPage.productCards).toHaveCount(0);
 })
 
-test.only('filter products by category and subcategory', async ({ productPage }) => {
+test('filter products by category and subcategory', async ({ productPage }) => {
   await productPage.filterByCategory('Women', 'Dress');
   await expect(productPage.pageHeading).toHaveText(/women - dress products/i);
 
   await productPage.filterByCategory('Men', 'Tshirts');
   await expect(productPage.pageHeading).toHaveText(/men - tshirts products/i);
 })
+
+test.only('Filter products by brand', async ({ productPage }) => {
+  await productPage.filterByBrand('Polo');
+  await expect(productPage.pageHeading).toHaveText(/brand - polo products/i);
+
+  await productPage.filterByBrand('H&M');
+  await expect(productPage.pageHeading).toHaveText(/brand - h&m products/i);
+})
+
+// test.only('Submit review on a product detail page', async({productPage}) => {
+//   await
+// })
