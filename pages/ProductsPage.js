@@ -14,6 +14,9 @@ class ProductPage {
     this.searchInput = page.locator('#search_product');
     this.searchButton = page.locator('#submit_search');
 
+    // Left sidebar category & brand filters
+    this.categoryPanel = page.locator('.left-sidebar .category-products');
+    this.brandPanel = page.locator('.left-sidebar .brands_products');
 
     // Links and buttons
     this.productPageLink = page.getByRole('link', { name: /products/i, exact: true });
@@ -41,6 +44,11 @@ class ProductPage {
   async searchProduct(keyword) {
     await this.searchInput.fill(keyword);
     await this.searchButton.click();
+  }
+
+  async filterByCategory(category, subCategory) {
+    await this.categoryPanel.locator(`a[href="#${category}"]`).click();
+    await this.categoryPanel.locator(`#${category}`).getByRole('link', { name: subCategory, exact: true }).click();
   }
 
 }

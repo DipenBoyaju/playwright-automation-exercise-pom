@@ -22,9 +22,17 @@ test('Search for an existing product by keyword', async ({ productPage }) => {
   await expect(productPage.productNames).toContainText(/blue top/i);
 })
 
-test.only('show zero matching products for a non-existent keyword', async ({ productPage }) => {
+test('show zero matching products for a non-existent keyword', async ({ productPage }) => {
   await productPage.searchProduct('xyznonexistentproduct123');
 
   await expect(productPage.pageHeading).toHaveText(/searched products/i);
   await expect(productPage.productCards).toHaveCount(0);
+})
+
+test.only('filter products by category and subcategory', async ({ productPage }) => {
+  await productPage.filterByCategory('Women', 'Dress');
+  await expect(productPage.pageHeading).toHaveText(/women - dress products/i);
+
+  await productPage.filterByCategory('Men', 'Tshirts');
+  await expect(productPage.pageHeading).toHaveText(/men - tshirts products/i);
 })
