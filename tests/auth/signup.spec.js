@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures/login-fixture.js';
+import { test, expect } from '../../fixtures/fixtures.js';
 import LoginSignupPage from '../../pages/LoginSignupPage.js';
 import { createTestUser } from '../../data/testData';
 

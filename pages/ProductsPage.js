@@ -1,8 +1,38 @@
+import { baseUrl } from "../data/testData.js";
+
 class ProductPage {
   constructor(page) {
     this.page = page;
 
     // Product listing and headings
-    this.pageHeading = page.locator('')
+    this.homePageHeading = page.locator('.carousel-inner h1').first();
+    this.allProductsHeading = page.locator('.features_items h2.title');
+    this.productCards = page.locator('.features_items .product-image-wrapper');
+    this.productNames = page.locator('.features_items .productinfo p');
+
+    // Links and buttons
+    this.productPageLink = page.getByRole('link', { name: /products/i, exact: true });
+    this.viewProductLink = page.getByRole('link', { name: 'View Product' });
+    this.addToCartButton = page.locator('button.cart');
+
+    // Product detail page (/product_details/:id)
+    this.productDetailName = page.locator('.product-information h2');
+    this.productDetailCategory = page.locator('.product-information p').filter({ hasText: 'Category:' });
+    this.productDetailPrice = page.locator('.product-information span span');
+    this.productDetailAvailability = page.locator('.product-information p').filter({ hasText: 'Availability:' });
+    this.productDetailCondition = page.locator('.product-information p').filter({ hasText: 'Condition:' });
+    this.productDetailBrand = page.locator('.product-information p').filter({ hasText: 'Brand:' });
   }
+
+  async openHomepage() {
+    await this.page.goto(`${baseUrl}`)
+  }
+
+  async openProductDetailsByName(productName) {
+    const matchingCard = this.productCards.filter({ has: this.page.locator('.productinfo p', { hasText: productName }) });
+    await matchingCard.first().getByRole('link', { name: 'View Product' }).click();
+  }
+
 }
+
+export default ProductPage;

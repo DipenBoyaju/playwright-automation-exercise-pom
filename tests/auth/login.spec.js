@@ -1,6 +1,6 @@
 // import { test, expect } from "@playwright/test";
 // import LoginSignupPage from "../../pages/LoginSignupPage";
-import { test, expect } from '../../fixtures/login-fixture.js'
+import { test, expect } from '../../fixtures/fixtures.js'
 
 // test.beforeEach(async ({ page }) => {
 //   const loginPage = new LoginSignupPage(page);

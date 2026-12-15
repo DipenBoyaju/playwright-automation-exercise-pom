@@ -22,4 +22,8 @@ Manual test case specifications mapped 1-to-1 with the automated playwright test
 
 ---
 
-## 2.
+## 2. Products
+
+| TC ID | Type | Title | Preconditions | Test Steps | Test Data | Expected Result | Automation Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC_PROD_001** | Positive | Display all products on products page | User navigates to `/products` | 1. Open `/products`.<br>2. Inspect page heading and product grid. | N/A | Heading displays `"ALL PRODUCTS"` and product cards count is greater than 0. | Planned (`tests/products.spec.js`) |
