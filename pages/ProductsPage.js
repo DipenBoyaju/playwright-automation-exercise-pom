@@ -32,6 +32,12 @@ class ProductPage {
     this.productDetailBrand = page.locator('.product-information p').filter({ hasText: 'Brand:' });
 
     // Product review form 
+    this.reviewHeading = page.locator('a[href="#reviews"]');
+    this.reviewNameInput = page.locator("#name");
+    this.reviewEmailInput = page.locator("#email");
+    this.reviewTextArea = page.locator("#review");
+    this.reviewButton = page.locator("#button-review");
+    this.reviewSuccessAlert = page.locator('#review-section .alert-success');
   }
 
   async openHomepage() {
@@ -57,6 +63,12 @@ class ProductPage {
     await this.brandPanel.locator(`a[href="/brand_products/${brandName}"]`).click();
   }
 
+  async submitReview(name, email, reviewText) {
+    await this.reviewNameInput.fill(name);
+    await this.reviewEmailInput.fill(email);
+    await this.reviewTextArea.fill(reviewText);
+    await this.reviewButton.click();
+  }
 }
 
 export default ProductPage;

@@ -37,7 +37,7 @@ test('filter products by category and subcategory', async ({ productPage }) => {
   await expect(productPage.pageHeading).toHaveText(/men - tshirts products/i);
 })
 
-test.only('Filter products by brand', async ({ productPage }) => {
+test('Filter products by brand', async ({ productPage }) => {
   await productPage.filterByBrand('Polo');
   await expect(productPage.pageHeading).toHaveText(/brand - polo products/i);
 
@@ -45,6 +45,17 @@ test.only('Filter products by brand', async ({ productPage }) => {
   await expect(productPage.pageHeading).toHaveText(/brand - h&m products/i);
 })
 
-// test.only('Submit review on a product detail page', async({productPage}) => {
-//   await
-// })
+test.only('Submit review on a product detail page', async ({ productPage }) => {
+  await productPage.openProductDetailsByName('Blue Top');
+  await expect(productPage.productDetailName).toHaveText('Blue Top');
+  await expect(productPage.reviewHeading).toBeVisible();
+
+  await productPage.submitReview(
+    'Tony Stank',
+    'tonystank@gmail.com',
+    'Great fabric quality and comfortable fit.'
+  );
+
+  await expect(productPage.reviewSuccessAlert).toBeVisible();
+  await expect(productPage.reviewSuccessAlert).toContainText('Thank you for your review.');
+})
