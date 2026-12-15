@@ -6,9 +6,14 @@ class ProductPage {
 
     // Product listing and headings
     this.homePageHeading = page.locator('.carousel-inner h1').first();
-    this.allProductsHeading = page.locator('.features_items h2.title');
+    this.pageHeading = page.locator('.features_items h2.title');
     this.productCards = page.locator('.features_items .product-image-wrapper');
     this.productNames = page.locator('.features_items .productinfo p');
+
+    // Search bar 
+    this.searchInput = page.locator('#search_product');
+    this.searchButton = page.locator('#submit_search');
+
 
     // Links and buttons
     this.productPageLink = page.getByRole('link', { name: /products/i, exact: true });
@@ -31,6 +36,11 @@ class ProductPage {
   async openProductDetailsByName(productName) {
     const matchingCard = this.productCards.filter({ has: this.page.locator('.productinfo p', { hasText: productName }) });
     await matchingCard.first().getByRole('link', { name: 'View Product' }).click();
+  }
+
+  async searchProduct(keyword) {
+    await this.searchInput.fill(keyword);
+    await this.searchButton.click();
   }
 
 }

@@ -15,7 +15,7 @@ export const test = base.extend({
     await productPage.openHomepage();
     await expect(productPage.homePageHeading).toHaveText("AutomationExercise");
     await productPage.productPageLink.click();
-    await expect(productPage.allProductsHeading).toHaveText(/All Products/i);
+    await expect(productPage.pageHeading).toHaveText(/All Products/i);
     await use(productPage);
   }
 });
